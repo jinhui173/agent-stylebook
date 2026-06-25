@@ -16,7 +16,7 @@ if (Test-Path $releaseDir) {
 New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
 
 Get-ChildItem -LiteralPath $sourceRoot -Force | Where-Object {
-    $_.Name -notin @("profile.local.md", ".git", "dist")
+    $_.Name -notin @("profile.local.md", ".git", "dist", ".idea") -and $_.Name -notlike "*.local.md"
 } | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination $releaseDir -Recurse -Force
 }

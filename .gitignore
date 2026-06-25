@@ -1,5 +1,6 @@
 profile.local.md
 *.local.md
 dist/
+.idea/
 .DS_Store
 Thumbs.db

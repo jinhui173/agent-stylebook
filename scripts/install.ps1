@@ -27,7 +27,7 @@ if (Test-Path $targetDir) {
 New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
 
 Get-ChildItem -LiteralPath $sourceRoot -Force | Where-Object {
-    $_.Name -ne "profile.local.md" -and $_.Name -ne ".git"
+    $_.Name -ne "profile.local.md" -and $_.Name -ne ".git" -and $_.Name -ne ".idea" -and $_.Name -ne "dist" -and $_.Name -notlike "*.local.md"
 } | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination $targetDir -Recurse -Force
 }
