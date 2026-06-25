@@ -1,0 +1,83 @@
+# Profile Guide
+
+`agent-stylebook` separates public skill instructions from private user memory.
+The private profile lives in `profile.local.md`.
+
+## Create Your Profile
+
+Copy the template:
+
+```powershell
+Copy-Item .\profile.template.md .\profile.local.md
+```
+
+Then edit the sections that matter to you.
+
+## What To Store
+
+Store stable, reusable preferences:
+
+- UI style and design taste.
+- Development rules and quality standards.
+- Refactoring boundaries.
+- Testing expectations.
+- Communication and workflow preferences.
+- Actions that require confirmation.
+
+Good examples:
+
+```text
+Prefer small, scoped changes that preserve existing architecture.
+Ask before adding a new dependency.
+For admin UI, prioritize dense operational workflows over marketing-style layouts.
+When requirements are clear, implement instead of continuing abstract discussion.
+```
+
+## What Not To Store
+
+Do not store:
+
+- Raw chat logs.
+- Secrets, API keys, credentials, or tokens.
+- Private client data.
+- One-off task decisions.
+- Large pasted documents.
+- Rules that belong in project docs or `.trellis/spec`.
+
+## Stable Rules vs Candidate Rules
+
+Use `Stable Rules` for confirmed long-term rules.
+
+Use `Candidate Rules` for preferences that might be true but need confirmation.
+
+Promote a candidate when:
+
+- The user explicitly confirms it.
+- The same preference appears repeatedly.
+- The rule is actionable and does not conflict with project specs.
+
+Keep a candidate when:
+
+- It came from a single task.
+- It might be project-specific.
+- It conflicts with an older rule and needs confirmation.
+
+## Conflict Notes
+
+Use `Conflict Notes` when a new instruction contradicts an old profile rule.
+
+Example:
+
+```markdown
+| Date | Old rule | New instruction | Resolution |
+| --- | --- | --- | --- |
+| 2026-06-25 | Prefer no new dependencies. | Add a chart library for this dashboard. | Current task overrides old rule; ask whether dependency rule should change. |
+```
+
+## Recommended Update Prompt
+
+Use this prompt after a few tasks:
+
+```text
+Use $agent-stylebook to review this session and propose profile updates. Do not save raw chat text; only propose stable or candidate rules.
+```

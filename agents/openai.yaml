@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Stylebook"
+  short_description: "Personal development profile and Trellis-aware preferences."
+  default_prompt: "Use $agent-stylebook to follow my development profile and update stable preferences when appropriate."

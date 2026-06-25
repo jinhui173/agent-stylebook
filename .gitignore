@@ -1,0 +1,5 @@
+profile.local.md
+*.local.md
+dist/
+.DS_Store
+Thumbs.db

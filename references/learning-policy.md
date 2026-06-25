@@ -1,0 +1,51 @@
+# Learning Policy
+
+Use this reference when updating or proposing updates to the user's profile.
+
+## Goal
+
+Convert repeated or explicitly confirmed preferences into compact, actionable rules. Do not preserve raw conversation history.
+
+## Classification
+
+- `Stable rule`: confirmed long-term preference that should guide future work.
+- `Candidate rule`: plausible preference that needs confirmation or repeated evidence.
+- `Session note`: useful only for the current task or conversation.
+- `Project rule`: belongs in `.trellis/spec/` or repository docs, not the personal profile.
+
+## Update Rules
+
+Add a candidate when:
+
+- The user explicitly asks the agent to remember a preference.
+- The same preference appears repeatedly.
+- The user corrects an agent behavior and the correction is reusable.
+
+Promote to stable when:
+
+- The user confirms the rule.
+- The rule has repeated evidence and does not conflict with higher-priority instructions.
+
+Do not promote when:
+
+- The preference was task-specific.
+- The preference conflicts with project specs and the user has not explicitly overridden them.
+- The rule is vague, private, or not actionable.
+
+## Conflict Handling
+
+When a new instruction conflicts with a profile rule:
+
+1. Follow the latest explicit instruction for the current task.
+2. Add a conflict note with the old rule, new instruction, and temporary resolution.
+3. Ask for confirmation only if the conflict affects future work.
+
+## Writing Style
+
+Rules should be short and imperative:
+
+- "Prefer feature-complete controls over decorative placeholders."
+- "Search for existing helpers before creating a new utility."
+- "Ask before changing dependencies."
+
+Avoid broad personality summaries unless they create actionable behavior.

@@ -1,0 +1,88 @@
+# Installation
+
+This guide explains how to install `agent-stylebook` for local use.
+
+## User-Level Install
+
+Use this when you want the skill available across projects.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
+```
+
+The default target is:
+
+```text
+$HOME\.codex\skills\agent-stylebook
+```
+
+If `CODEX_HOME` is set, the script installs to:
+
+```text
+$CODEX_HOME\skills\agent-stylebook
+```
+
+## Project-Level Install
+
+Use this when you want the skill available only inside a repository.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -TargetRoot F:\path\to\project\.agents\skills
+```
+
+The installed skill path will be:
+
+```text
+F:\path\to\project\.agents\skills\agent-stylebook
+```
+
+## Upgrade Behavior
+
+The install script replaces the public skill files in the target directory.
+Before replacement, it backs up and restores existing `*.local.md` files, including
+`profile.local.md`, so private profiles survive upgrades.
+
+## Manual Install
+
+Copy the folder to a Codex skill location:
+
+```text
+.agents\skills\agent-stylebook
+```
+
+or:
+
+```text
+$HOME\.codex\skills\agent-stylebook
+```
+
+Restart Codex if the skill does not appear immediately.
+
+## Verify
+
+Ask Codex:
+
+```text
+Use $agent-stylebook to explain what profile sections you would read for UI work.
+```
+
+Expected behavior:
+
+- Codex should identify `references/profile-schema.md`.
+- Codex should read `profile.local.md` if present.
+- Codex should load `references/ui-style.md` for UI work.
+
+## Troubleshooting
+
+If PowerShell blocks script execution, use:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
+```
+
+If the skill does not appear:
+
+- Confirm the folder contains `SKILL.md`.
+- Confirm the folder name is `agent-stylebook`.
+- Restart Codex.
+- Check whether another installed skill has the same `name`.
