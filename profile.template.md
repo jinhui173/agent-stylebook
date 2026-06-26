@@ -9,6 +9,13 @@ Do not publish `profile.local.md` unless the owner explicitly wants to share it.
 
 - No stable rules recorded yet.
 
+## Business Context Maps
+
+Use this section for reusable business-line traces and call-chain notes.
+
+| Business line | Trigger | Entry point | Call chain | Boundary | Last verified | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+
 ## UI Style
 
 - Preferred visual style:

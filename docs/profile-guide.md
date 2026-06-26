@@ -2,6 +2,8 @@
 
 `agent-stylebook` separates public skill instructions from private user memory.
 The private profile lives in `profile.local.md`.
+Codex can auto-trigger the skill, but the same profile structure can be copied into
+other tools manually if they do not support Codex skills.
 
 ## Create Your Profile
 
@@ -24,6 +26,9 @@ Store stable, reusable preferences:
 - Communication and workflow preferences.
 - Actions that require confirmation.
 
+You can also store reusable business-context maps here when the same workflow keeps
+coming back and you want a quick path back to the relevant code.
+
 Good examples:
 
 ```text
@@ -31,6 +36,14 @@ Prefer small, scoped changes that preserve existing architecture.
 Ask before adding a new dependency.
 For admin UI, prioritize dense operational workflows over marketing-style layouts.
 When requirements are clear, implement instead of continuing abstract discussion.
+```
+
+Role-specific examples:
+
+```text
+Frontend: Keep admin pages dense, utility-first, and scan-friendly.
+Backend: Prefer explicit error handling and predictable service boundaries.
+Full-stack: Trace the business line first, then change the smallest safe layer.
 ```
 
 ## What Not To Store

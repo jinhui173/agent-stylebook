@@ -4,7 +4,7 @@ Use this reference inside Trellis-managed projects.
 
 ## Responsibility Split
 
-- `agent-stylebook`: user-specific preferences, behavior boundaries, UI taste, quality bar, and profile learning.
+- `agent-stylebook`: user-specific preferences, behavior boundaries, UI taste, quality bar, business-context maps, and profile learning.
 - `.trellis/workflow.md`: phase flow, task lifecycle, and required next actions.
 - `.trellis/spec/`: project-specific engineering conventions and long-term repository knowledge.
 - `.trellis/tasks/`: task-specific PRD, research, context manifests, and execution state.
@@ -25,6 +25,7 @@ If Trellis and the profile conflict, Trellis project specs win unless the curren
 - Use the profile to reduce low-value questions.
 - Ask only preference questions that materially affect the plan.
 - Persist task-specific decisions to the Trellis task, not the personal profile.
+- Persist reusable call-chain maps in the profile only when they are cross-project and stable.
 
 ## During Implementation
 

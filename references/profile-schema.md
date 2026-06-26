@@ -15,6 +15,7 @@ The user profile is a compact, structured rulebook. It should help future agents
 - `Development Rules`: coding style, refactoring boundaries, testing standards, and quality expectations.
 - `Workflow Preferences`: how the user wants planning, questions, progress updates, and final reports handled.
 - `Boundaries`: actions that require confirmation, actions that are forbidden, git preferences, and privacy rules.
+- `Business Context Maps`: reusable call-chain traces, entry points, boundaries, and code-finding notes for repeating business lines.
 - `Candidate Rules`: inferred or newly stated preferences that are not stable yet.
 - `Conflict Notes`: old and new rules that conflict, with the chosen resolution.
 
@@ -40,4 +41,5 @@ Load only the profile sections needed for the task:
 - UI work: `UI Style`, relevant `Stable Rules`, and `Boundaries`.
 - Coding work: `Development Rules`, relevant `Stable Rules`, and `Boundaries`.
 - Trellis work: `Workflow Preferences`, `Development Rules`, and `references/trellis-integration.md`.
+- Business-line tracing: `Business Context Maps`, `Development Rules`, and `references/business-context.md`.
 - Profile updates: `Candidate Rules`, `Conflict Notes`, and `references/learning-policy.md`.

@@ -9,7 +9,7 @@
 | Current user instruction | Immediate intent and overrides. |
 | `.trellis/tasks` | Current task requirements, PRD, research, and state. |
 | `.trellis/spec` | Project-specific engineering rules and long-term repository knowledge. |
-| `agent-stylebook` | User-specific preferences, workflow habits, boundaries, and UI taste. |
+| `agent-stylebook` | User-specific preferences, workflow habits, boundaries, UI taste, and reusable business-context maps. |
 | General judgment | Fallback when no local rule exists. |
 
 ## Recommended Read Order
@@ -51,3 +51,18 @@ If Trellis project specs conflict with the profile:
 - Record a profile candidate only when the conflict suggests the user's preference should change.
 
 Project-specific lessons belong in `.trellis/spec`, not in `profile.local.md`.
+
+## No Trellis Fallback
+
+When Trellis is not available, follow SDD (Spec-Driven Development):
+
+1. Clarify the spec and target outcome first.
+2. Map the relevant business line or call chain if it helps reduce context.
+3. Implement the smallest coherent change.
+4. Verify before finishing.
+5. Capture durable lessons in the profile or reference files.
+
+SDD is the default fallback. Trellis still wins whenever a Trellis task or spec exists.
+
+Reusable business-context maps should live in `profile.local.md` only when they are
+cross-project, stable, and useful for repeated navigation.

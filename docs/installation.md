@@ -1,6 +1,8 @@
 # Installation
 
 This guide explains how to install `agent-stylebook` for local use.
+It is Codex-native, but the same profile content can be adapted to other tools
+that support local memory, prompts, or plugin-style instructions.
 
 ## User-Level Install
 
@@ -41,6 +43,9 @@ F:\path\to\project\.agents\skills\agent-stylebook
 The install script replaces the public skill files in the target directory.
 Before replacement, it backs up and restores existing `*.local.md` files, including
 `profile.local.md`, so private profiles survive upgrades.
+
+The installer also skips repository-only files such as `.git`, `.idea`, `dist`, and
+any local profile file so public installs stay clean.
 
 ## Manual Install
 

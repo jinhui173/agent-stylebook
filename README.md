@@ -1,6 +1,6 @@
 # agent-stylebook
 
-`agent-stylebook` is a Codex skill for reusable development profiles, UI preferences, engineering rules, safety boundaries, and Trellis-aware workflows.
+`agent-stylebook` is a Codex skill for reusable development profiles, UI preferences, engineering rules, safety boundaries, business-context maps, and Trellis-aware workflows.
 
 It helps an AI coding agent follow a user's stable working style without storing raw chat logs. Instead of treating conversation history as memory, it extracts durable preferences into a compact local profile.
 
@@ -16,7 +16,12 @@ Good AI-assisted development is not only about generating code. It also depends 
 - When the agent should ask for confirmation.
 - How personal preferences should interact with project-level Trellis specs.
 
-`agent-stylebook` gives those preferences a portable, editable home.
+`agent-stylebook` gives those preferences a portable, editable home for any
+frontend, backend, or full-stack workflow.
+
+It can also keep a compact business-context map for recurring workflows, so future
+work can jump back to the right code path faster, understand the logic boundary,
+and support frontend, backend, or full-stack work with less context.
 
 ## What It Stores
 
@@ -34,6 +39,13 @@ Typical profile sections include:
 - Safety boundaries.
 - Trellis collaboration rules.
 - Preference candidates that should not become permanent rules yet.
+- Business-context maps for recurring business lines and call chains.
+
+## Who This Helps
+
+- Frontend-only users: UI style, layout density, component behavior, copy tone, and visual boundaries.
+- Backend-only users: implementation style, error handling, logging, layering, and testing habits.
+- Full-stack users: both sides plus business-context maps and end-to-end boundary tracing.
 
 ## Priority Model
 
@@ -108,6 +120,17 @@ Use my development rules for this task.
 Work with Trellis, but keep my personal profile separate from project specs.
 ```
 
+## Tool Compatibility
+
+`agent-stylebook` is Codex-native, so Codex can auto-trigger it from the skill metadata.
+Other tools cannot load the Codex skill runtime directly, but they can still reuse the same content manually:
+
+- read `profile.template.md` and `references/*.md`
+- map the same rules into that tool's memory, project instructions, or plugin system
+- keep private profile data in that tool's local/private profile store
+
+In other words: the trigger is Codex-specific, but the profile model is portable.
+
 ## File Structure
 
 ```text
@@ -116,6 +139,7 @@ agent-stylebook/
 |-- agents/openai.yaml
 |-- references/
 |   |-- boundaries.md
+|   |-- business-context.md
 |   |-- development-rules.md
 |   |-- learning-policy.md
 |   |-- profile-schema.md
@@ -125,6 +149,7 @@ agent-stylebook/
 |   |-- build-release.ps1
 |   `-- install.ps1
 |-- docs/
+|   |-- business-context.md
 |   |-- installation.md
 |   |-- profile-guide.md
 |   |-- publishing.md
@@ -147,6 +172,10 @@ Use them together like this:
 
 See [docs/trellis.md](docs/trellis.md) for the full workflow.
 
+When Trellis is not available, the fallback is SDD (Spec-Driven Development):
+clarify the spec, map the business line if useful, implement the smallest coherent
+change, and verify before finishing.
+
 ## Publishing Safety
 
 Before publishing or packaging:
@@ -161,8 +190,7 @@ See [docs/publishing.md](docs/publishing.md) for the release checklist.
 
 ## 中文说明
 
-`agent-stylebook` 是一个给 Codex 用的“开发画像 Skill”。
-它的目标不是保存聊天原文，而是把你反复出现的开发偏好整理成结构化规则，让 Codex 以后更像“知道你想要什么”。
+`agent-stylebook` 是给 Codex 用的可迁移开发画像 skill。它不保存聊天原文，而是把你反复出现的偏好整理成结构化规则，让后续任务更像“已经认识你”。它同样适合前端、后端和全栈开发者。
 
 它适合记录这些内容：
 
@@ -171,6 +199,7 @@ See [docs/publishing.md](docs/publishing.md) for the release checklist.
 - 你的边界和禁区
 - 你的沟通习惯
 - 你在 Trellis 里的协作方式
+- 重复业务线的调用链和上下文定位方式
 
 ## 它怎么工作
 
@@ -182,23 +211,21 @@ Codex 会优先读取：
 4. 你的 `profile.local.md`
 5. 默认工程判断
 
-它不会把聊天原文当成长期记忆，而是把稳定偏好提炼成短规则，保存在 `profile.local.md` 里。
+它不会把聊天原文当成长久记忆，而是把稳定偏好提炼成短规则，保存到 `profile.local.md` 里。
 
 ## 安装
 
-安装到用户目录：
+用户级安装：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-安装到项目目录：
+项目级安装：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -TargetRoot F:\path\to\project\.agents\skills
 ```
-
-安装脚本升级已有版本时会保留 `*.local.md`，因此你的 `profile.local.md` 不会被公开模板覆盖。
 
 ## 配置你的画像
 
@@ -208,18 +235,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -TargetRoot F:\pa
 Copy-Item .\profile.template.md .\profile.local.md
 ```
 
-然后把你稳定的偏好写进去，比如：
-
-- 喜欢什么样的 UI
-- 喜欢什么样的代码风格
-- 什么时候必须先问你
-- 什么操作不能默认执行
-
-不要把 `profile.local.md` 发到公开仓库。
+然后只填写长期稳定、可复用的偏好。不要把聊天原文、密码、token、客户私密信息放进去。
 
 ## 使用方式
 
-你可以直接这样说：
+直接说：
 
 ```text
 Use $agent-stylebook to follow my development profile.
@@ -231,17 +251,29 @@ Use $agent-stylebook to follow my development profile.
 - 记住这个偏好
 - 按我的 UI 风格来
 - 以后代码都遵守我的规则
-- profile.local.md 不要提交
+- `profile.local.md` 不要提交
+
+## 工具兼容
+
+只有 Codex 能直接按 skill 元数据自动触发它。其他工具不能直接读 Codex 的 skill 运行时，但可以复用同一套公开内容：
+
+- 读取 `profile.template.md` 和 `references/*.md`
+- 把规则迁移到那个工具的记忆、项目指令或插件机制里
+- 把私有画像放到那个工具自己的本地配置里
 
 ## 和 Trellis 的关系
 
-`agent-stylebook` 不是替代 Trellis，而是补充 Trellis：
+`agent-stylebook` 负责用户画像，`.trellis/spec` 负责项目规范，`.trellis/tasks` 负责当前任务。
+如果没有 Trellis，就默认用 SDD（规约驱动开发）：
 
-- `agent-stylebook` 记录你的个人偏好
-- `.trellis/spec` 记录这个仓库自己的工程规范
-- `.trellis/tasks` 记录当前任务和研究材料
+1. 先澄清目标
+2. 先画业务线/调用链
+3. 做最小可行修改
+4. 做完验证再收尾
 
-详细说明见 [docs/trellis.md](docs/trellis.md)。
+## 业务上下文
+
+如果某个业务线会反复出现，就把它记录成调用链地图，后续可以更快定位代码、理解边界、减少上下文消耗。
 
 ## License
 
