@@ -56,17 +56,14 @@ future work can find code faster and keep boundaries clear.
 
 Keep reusable, cross-project maps in `profile.local.md`; keep project-only trace notes in the active Trellis task or spec.
 
-## Example
+## Example Maps
 
-```md
-## Order submit
+Use these as starting shapes. Replace controller, service, and repository names with the real ones from the current repo.
 
-- Trigger: User clicks submit
-- Entry point: `OrderController.submit`
-- Call chain: controller -> service -> domain -> repository -> payment gateway
-- Files: `order-controller.ts`, `order-service.ts`, `order-repository.ts`
-- Boundaries: payment and inventory side effects
-- Tests or checks: submit flow test, payment sandbox test
-- Last verified: 2026-06-26
-- Notes: Start here when tracing checkout flow
-```
+| Business line | Trigger | Entry point | Call chain | Boundary | Last verified | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Login auth | User logs in | `AuthController.login` | login page -> auth controller -> auth service -> user repository -> token issuer -> permission cache | session, token, and role boundary | 2026-06-26 | Start here for 401s, expired tokens, or permission bugs |
+| Product detail query | User opens a detail page | `ProductQueryController.detail` | detail page -> query API -> read service -> product repository -> stock cache -> pricing service | read-only path and cache freshness | 2026-06-26 | Good for missing fields or slow detail pages |
+| Consignment publish | User submits a publish form | `ConsignmentController.create` | form -> validation -> consignment service -> media service -> repository -> approval queue | validation, idempotency, moderation | 2026-06-26 | Good for multi-step write flows |
+| Order submit | User clicks submit | `OrderController.submit` | checkout page -> order application service -> inventory check -> payment adapter -> order repository -> notification | payment and inventory side effects | 2026-06-26 | Use for duplicate-submit or retry bugs |
+| Workflow approval | Approver approves a task | `TaskController.approve` | task list -> workflow service -> BPM engine -> task repository -> audit log -> notification | workflow state and audit trail | 2026-06-26 | Useful for audit-heavy approval flows |
