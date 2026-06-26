@@ -37,3 +37,4 @@ Before claiming a UI task is done:
 - Check for text overflow, awkward wrapping, overlapping elements, and inconsistent spacing.
 - Ensure the screen supports the user's actual workflow, not just a pleasant static mockup.
 - Verify responsive behavior when the project has a browser or visual test setup available.
+- If the same visual preference changes by context, record it in the appropriate profile overlay.

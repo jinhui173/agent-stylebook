@@ -42,10 +42,22 @@ F:\path\to\project\.agents\skills\agent-stylebook
 
 The install script replaces the public skill files in the target directory.
 Before replacement, it backs up and restores existing `*.local.md` files, including
-`profile.local.md`, so private profiles survive upgrades.
+`profile.local.md`, `profile.work.md`, `profile.personal.md`, and any scoped
+`profile.<scope>.local.md` overlay, so private profiles survive upgrades.
 
 The installer also skips repository-only files such as `.git`, `.idea`, `dist`, and
 any local profile file so public installs stay clean.
+
+## Profile Layers
+
+Use the base profile plus overlays when you need separate contexts:
+
+- `profile.local.md` for the shared base profile.
+- `profile.work.md` for work-wide preferences.
+- `profile.personal.md` for personal-only preferences.
+- `profile.<scope>.local.md` for a specific company, client, team, or project group.
+
+The installer preserves these private files when they already exist in the target.
 
 ## Manual Install
 
@@ -62,6 +74,14 @@ $HOME\.codex\skills\agent-stylebook
 ```
 
 Restart Codex if the skill does not appear immediately.
+
+## Check Consistency
+
+Run the consistency checker after larger profile edits:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\check-consistency.ps1
+```
 
 ## Verify
 

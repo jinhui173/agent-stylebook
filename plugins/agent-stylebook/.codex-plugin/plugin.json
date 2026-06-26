@@ -1,7 +1,7 @@
 {
   "name": "agent-stylebook",
   "version": "1.0.0",
-  "description": "Reusable Codex skill pack for development profiles, UI preferences, business-context maps, and Trellis-aware workflows.",
+  "description": "Reusable Codex skill pack for development profiles, scoped overlays, UI preferences, business-context maps, and Trellis-aware workflows.",
   "author": {
     "name": "jinhui173",
     "url": "https://github.com/jinhui173"
@@ -19,8 +19,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Agent Stylebook",
-    "shortDescription": "Reusable development profile and business-context maps.",
-    "longDescription": "Installable Codex plugin that packages the agent-stylebook skill, stable development rules, UI preferences, business-context maps, and Trellis-aware workflows.",
+    "shortDescription": "Reusable development profile with scoped overlays, business-context maps, and Trellis-aware workflows.",
+    "longDescription": "Installable Codex plugin that packages the agent-stylebook skill, scoped profile overlays, stable development rules, UI preferences, business-context maps, and Trellis-aware workflows.",
     "developerName": "jinhui173",
     "category": "Productivity",
     "capabilities": [
@@ -28,7 +28,9 @@
     ],
     "defaultPrompt": [
       "Use this plugin to follow my development profile.",
+      "Honor the active profile stack and scoped overlays.",
       "Apply Trellis-aware workflow and business maps.",
+      "Propose candidate profile updates when durable preferences appear.",
       "Keep private preferences separate from public rules."
     ]
   }

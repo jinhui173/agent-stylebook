@@ -51,6 +51,7 @@ This reduces context loading for later full-stack work and helps keep code bound
 
 - Store project-specific maps in the active Trellis task or project spec.
 - Store reusable navigation preferences in `profile.local.md`.
+- Store context-specific navigation preferences in `profile.work.md`, `profile.personal.md`, or another scoped overlay when the same business line behaves differently across contexts.
 - Store reusable, cross-project call-chain maps in `profile.local.md` only when they are stable.
 - Do not store raw chat logs, secrets, or giant code dumps.
 

@@ -12,7 +12,14 @@ $backupDir = $null
 New-Item -ItemType Directory -Force -Path $TargetRoot | Out-Null
 
 if (Test-Path $targetDir) {
-    $localProfiles = Get-ChildItem -LiteralPath $targetDir -Force -File -Filter "*.local.md"
+    $localProfiles = @(
+        Get-ChildItem -LiteralPath $targetDir -Force -File | Where-Object {
+        $_.Name -eq "profile.local.md" -or
+        $_.Name -eq "profile.work.md" -or
+        $_.Name -eq "profile.personal.md" -or
+        $_.Name -like "*.local.md"
+        }
+    )
     if ($localProfiles.Count -gt 0) {
         $backupDir = Join-Path ([System.IO.Path]::GetTempPath()) ("agent-stylebook-local-" + [System.Guid]::NewGuid().ToString("N"))
         New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
@@ -27,7 +34,13 @@ if (Test-Path $targetDir) {
 New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
 
 Get-ChildItem -LiteralPath $sourceRoot -Force | Where-Object {
-    $_.Name -ne "profile.local.md" -and $_.Name -ne ".git" -and $_.Name -ne ".idea" -and $_.Name -ne "dist" -and $_.Name -notlike "*.local.md"
+    $_.Name -ne "profile.local.md" -and
+    $_.Name -ne "profile.work.md" -and
+    $_.Name -ne "profile.personal.md" -and
+    $_.Name -ne ".git" -and
+    $_.Name -ne ".idea" -and
+    $_.Name -ne "dist" -and
+    $_.Name -notlike "*.local.md"
 } | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination $targetDir -Recurse -Force
 }

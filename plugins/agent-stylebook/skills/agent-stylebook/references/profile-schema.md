@@ -5,6 +5,9 @@ The user profile is a compact, structured rulebook. It should help future agents
 ## Files
 
 - `profile.local.md`: private user profile. Read it when present. Do not publish private contents.
+- `profile.work.md`: optional private overlay for work-wide preferences.
+- `profile.personal.md`: optional private overlay for personal-only preferences.
+- `profile.<scope>.local.md`: optional private overlay for a specific company, client, team, or project group.
 - `profile.template.md`: public starter template. Use it only when no private profile exists or when helping a new user initialize their own profile.
 - `references/*.md`: public operating rules for this skill.
 
@@ -18,6 +21,17 @@ The user profile is a compact, structured rulebook. It should help future agents
 - `Business Context Maps`: reusable call-chain traces, entry points, boundaries, and code-finding notes for repeating business lines.
 - `Candidate Rules`: inferred or newly stated preferences that are not stable yet.
 - `Conflict Notes`: old and new rules that conflict, with the chosen resolution.
+
+## Profile Stack
+
+Resolve private profile files in this order when more than one exists:
+
+1. `profile.local.md`
+2. `profile.work.md` or `profile.personal.md` when the current context explicitly matches
+3. `profile.<scope>.local.md` when the user names a more specific scope
+
+Within the same task, the more specific overlay can narrow or override the base
+profile, but it should not override current user instructions or project specs.
 
 ## Rule Format
 

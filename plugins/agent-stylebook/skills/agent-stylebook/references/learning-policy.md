@@ -20,11 +20,13 @@ Add a candidate when:
 - The user explicitly asks the agent to remember a preference.
 - The same preference appears repeatedly.
 - The user corrects an agent behavior and the correction is reusable.
+- A task reveals a stable preference that belongs in the active profile stack.
 
 Promote to stable when:
 
 - The user confirms the rule.
 - The rule has repeated evidence and does not conflict with higher-priority instructions.
+- The rule is clearly reusable and scoped to the right profile layer.
 
 Do not promote when:
 
@@ -39,6 +41,12 @@ When a new instruction conflicts with a profile rule:
 1. Follow the latest explicit instruction for the current task.
 2. Add a conflict note with the old rule, new instruction, and temporary resolution.
 3. Ask for confirmation only if the conflict affects future work.
+
+## Self-Refinement
+
+After completing a task, check whether the session revealed a reusable preference.
+If so, propose a candidate update for the narrowest matching profile layer instead
+of silently rewriting memory.
 
 ## Writing Style
 

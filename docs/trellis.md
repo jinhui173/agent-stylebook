@@ -2,6 +2,8 @@
 
 `agent-stylebook` complements Trellis. It should not replace Trellis workflow or project specs.
 
+If you keep multiple profile layers, read `profile.local.md` first and then the most specific overlay that matches the current task, such as `profile.work.md` or `profile.personal.md`.
+
 ## Responsibility Split
 
 | Layer | Purpose |
@@ -26,6 +28,7 @@ UI task:
 
 - Read current task requirements.
 - Read frontend project specs.
+- Read the active profile stack if a work or personal overlay applies.
 - Read `profile.local.md` UI section if present.
 - Read `references/ui-style.md`.
 
@@ -33,6 +36,7 @@ Backend task:
 
 - Read current task requirements.
 - Read backend project specs.
+- Read the active profile stack if a work or personal overlay applies.
 - Read development and boundary preferences from `profile.local.md`.
 - Read `references/development-rules.md`.
 
@@ -51,6 +55,9 @@ If Trellis project specs conflict with the profile:
 - Record a profile candidate only when the conflict suggests the user's preference should change.
 
 Project-specific lessons belong in `.trellis/spec`, not in `profile.local.md`.
+
+If the work reveals a stable reusable preference, propose a profile candidate for the
+active overlay after completion.
 
 ## No Trellis Fallback
 

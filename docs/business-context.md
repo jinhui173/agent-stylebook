@@ -50,6 +50,7 @@ future work can find code faster and keep boundaries clear.
 ## How It Fits With The Rest
 
 - `profile.local.md`: personal workflow and navigation preferences.
+- `profile.work.md` or `profile.personal.md`: context-specific navigation preferences when the same business line behaves differently across environments.
 - `.trellis/tasks`: task-specific trace notes and research.
 - `.trellis/spec`: project-specific long-term knowledge.
 - `references/business-context.md`: Codex-facing instructions for building and using the map.

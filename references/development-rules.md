@@ -10,6 +10,7 @@ Use this reference for implementation, bug fixing, refactoring, code review, and
 - Avoid unrelated refactors, formatting churn, dependency changes, or broad rewrites.
 - Add abstraction only when it removes real duplication or matches an established pattern.
 - Verify behavior before reporting completion.
+- Run the consistency checker before publishing or after larger profile edits when available.
 
 ## What To Capture In The Profile
 
@@ -21,6 +22,7 @@ Record stable preferences such as:
 - Error handling and logging expectations.
 - Naming, layering, or architecture preferences that apply across projects.
 - Review style and final reporting preferences.
+- Whether the user wants work, personal, or scoped overlays for different contexts.
 
 ## Quality Workflow
 

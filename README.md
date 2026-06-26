@@ -29,6 +29,14 @@ The public skill contains reusable instructions and templates.
 
 Your private preferences live in `profile.local.md`, which is ignored by Git by default.
 
+You can also split private preferences into overlays:
+
+- `profile.work.md` for work-wide preferences.
+- `profile.personal.md` for personal-only preferences.
+- `profile.<scope>.local.md` for a specific company, client, team, or project group.
+
+Codex reads the base profile first, then the most specific overlay that matches the task.
+
 Typical profile sections include:
 
 - UI and product taste.
@@ -106,6 +114,12 @@ Then open Codex, run `/plugins`, and install `agent-stylebook`.
 
 If your local `codex` build does not expose `plugin` commands yet, update to a Codex build with
 plugin support first. The public repo still remains installable for users on a plugin-enabled build.
+
+After larger profile edits, run the consistency checker before publishing:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\check-consistency.ps1
+```
 
 ## Configure Your Profile
 
@@ -197,9 +211,11 @@ change, and verify before finishing.
 Before publishing or packaging:
 
 - Keep `profile.local.md` out of Git.
+- Keep `profile.work.md` and `profile.personal.md` out of Git.
 - Keep `*.local.md` out of Git.
 - Keep `profile.template.md` as the public starter profile.
 - Search for secrets, private names, raw chat logs, and credentials.
+- Run `scripts/check-consistency.ps1` and fix any reported conflicts.
 - Build a clean release copy with `scripts/build-release.ps1`.
 
 See [docs/publishing.md](docs/publishing.md) for the release checklist.

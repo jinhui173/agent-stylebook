@@ -9,6 +9,17 @@ Do not publish `profile.local.md` unless the owner explicitly wants to share it.
 
 - No stable rules recorded yet.
 
+## Profile Stack
+
+Use `profile.local.md` as the base profile.
+Add optional overlays when needed:
+
+- `profile.work.md` for work-wide preferences.
+- `profile.personal.md` for personal-only preferences.
+- `profile.<scope>.local.md` for a company, client, team, or project-group scope.
+
+When multiple files exist, read the most specific applicable overlay after the base profile.
+
 ## Business Context Maps
 
 Use this section for reusable business-line traces and call-chain notes.
@@ -60,3 +71,9 @@ Use this section when a newer instruction conflicts with an older profile rule.
 
 | Date | Old rule | New instruction | Resolution |
 | --- | --- | --- | --- |
+
+## Environment Notes
+
+- Keep overlays private.
+- Do not publish `*.local.md` files.
+- Use the base profile for reusable cross-project rules.

@@ -15,6 +15,17 @@ Copy-Item .\profile.template.md .\profile.local.md
 
 Then edit the sections that matter to you.
 
+## Profile Stack
+
+Use `profile.local.md` as the base profile.
+Add overlays when you need separate contexts:
+
+- `profile.work.md` for work-wide preferences.
+- `profile.personal.md` for personal-only preferences.
+- `profile.<scope>.local.md` for a specific company, client, team, or project group.
+
+Read the base profile first, then the most specific overlay that matches the current task.
+
 ## What To Store
 
 Store stable, reusable preferences:
@@ -68,6 +79,7 @@ Promote a candidate when:
 - The user explicitly confirms it.
 - The same preference appears repeatedly.
 - The rule is actionable and does not conflict with project specs.
+- The rule belongs in the narrowest matching profile layer.
 
 Keep a candidate when:
 
@@ -94,3 +106,6 @@ Use this prompt after a few tasks:
 ```text
 Use $agent-stylebook to review this session and propose profile updates. Do not save raw chat text; only propose stable or candidate rules.
 ```
+
+If the session revealed a reusable but unconfirmed preference, ask for confirmation
+and propose the correct profile layer before saving it.

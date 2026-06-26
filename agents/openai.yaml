@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent Stylebook"
-  short_description: "Reusable development profile for frontend, backend, and full-stack preferences, plus business-context maps and Trellis-aware habits."
-  default_prompt: "Use $agent-stylebook to follow my development profile, trace business context when useful, and update stable preferences when appropriate."
+  short_description: "Reusable development profile with scoped overlays, business-context maps, and Trellis-aware habits for frontend, backend, and full-stack work."
+  default_prompt: "Use $agent-stylebook to follow my development profile, honor the active profile stack, trace business context when useful, and propose profile updates when durable preferences appear."

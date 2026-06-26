@@ -10,6 +10,7 @@ These files are intended to be public:
 - `agents/openai.yaml`
 - `references/**`
 - `scripts/install.ps1`
+- `scripts/check-consistency.ps1`
 - `profile.template.md`
 - `README.md`
 - `docs/**`
@@ -22,6 +23,8 @@ These files are intended to be public:
 Do not publish:
 
 - `profile.local.md`
+- `profile.work.md`
+- `profile.personal.md`
 - `*.local.md`
 - Any file containing private user preferences, client details, credentials, or raw conversations.
 
@@ -37,9 +40,11 @@ profile.local.md
 Before pushing to a public repository:
 
 - Confirm `profile.local.md` is not staged.
+- Confirm `profile.work.md` and `profile.personal.md` are not staged.
 - Confirm `SKILL.md` frontmatter contains `name` and `description`.
 - Confirm `agents/openai.yaml` mentions `$agent-stylebook` in `default_prompt`.
 - Confirm `README.md` explains privacy and install steps.
+- Confirm `scripts/check-consistency.ps1` passes cleanly.
 - Confirm `LICENSE` exists.
 - Search for secrets and private names.
 
