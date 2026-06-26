@@ -48,6 +48,19 @@ After completing a task, check whether the session revealed a reusable preferenc
 If so, propose a candidate update for the narrowest matching profile layer instead
 of silently rewriting memory.
 
+## Output Template
+
+Use this compact shape when proposing a candidate:
+
+```md
+Profile update candidate:
+- Scope: base | work | personal | <scope>
+- Section: Stable Rules | UI Style | Development Rules | Workflow Preferences | Boundaries | Business Context Maps
+- Candidate: <short actionable rule>
+- Evidence: <brief reason, no raw chat log>
+- Needs confirmation: yes/no
+```
+
 ## Writing Style
 
 Rules should be short and imperative:
