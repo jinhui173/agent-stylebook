@@ -1,0 +1,35 @@
+{
+  "name": "agent-stylebook",
+  "version": "1.0.0",
+  "description": "Reusable Codex skill pack for development profiles, UI preferences, business-context maps, and Trellis-aware workflows.",
+  "author": {
+    "name": "jinhui173",
+    "url": "https://github.com/jinhui173"
+  },
+  "homepage": "https://github.com/jinhui173/agent-stylebook",
+  "repository": "https://github.com/jinhui173/agent-stylebook",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "skills",
+    "plugin",
+    "trellis",
+    "profile"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Stylebook",
+    "shortDescription": "Reusable development profile and business-context maps.",
+    "longDescription": "Installable Codex plugin that packages the agent-stylebook skill, stable development rules, UI preferences, business-context maps, and Trellis-aware workflows.",
+    "developerName": "jinhui173",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Use this plugin to follow my development profile.",
+      "Apply Trellis-aware workflow and business maps.",
+      "Keep private preferences separate from public rules."
+    ]
+  }
+}

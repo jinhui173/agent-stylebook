@@ -77,6 +77,23 @@ Expected behavior:
 - Codex should read `profile.local.md` if present.
 - Codex should load `references/ui-style.md` for UI work.
 
+## Install As A Plugin
+
+If you want other users to install `agent-stylebook` from the Codex plugin browser, publish the
+repo with the marketplace bundle under `.agents/plugins/` and ask them to add it as a marketplace:
+
+```powershell
+codex plugin marketplace add https://github.com/jinhui173/agent-stylebook.git --sparse .agents/plugins
+```
+
+Then open Codex and install `agent-stylebook` from `/plugins`.
+
+That flow matches how other marketplace-backed plugins are distributed: GitHub repo, marketplace
+index, plugin manifest, then install from the browser.
+
+If the local Codex build does not support `codex plugin marketplace add`, update Codex to a build
+that includes plugin support first.
+
 ## Troubleshooting
 
 If PowerShell blocks script execution, use:

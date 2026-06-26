@@ -74,6 +74,46 @@ Publish `dist\agent-stylebook` if you are creating a zip archive or copying file
 - License: MIT
 - Topics: `codex`, `skills`, `ai-agent`, `developer-tools`, `trellis`
 
+## Promotion Pack
+
+Use these channels when you want other people to discover the skill:
+
+- Codex Plugin Directory: package the workflow as a plugin when you want installable distribution. Skills stay the authoring format; plugins are the installable distribution unit.
+- OpenAI Community forum: post a short launch note in the Codex or plugins area and link the repo.
+- GitHub Releases and README: keep the repo public, add a concise top-level pitch, and pin the install steps.
+
+## Online Install Flow
+
+To make the repo installable like other marketplace-backed plugins:
+
+1. Keep the plugin bundle under `.agents/plugins/` and the plugin source under `plugins/`.
+2. Push the repo to GitHub.
+3. Add the marketplace in Codex with:
+
+```powershell
+codex plugin marketplace add https://github.com/jinhui173/agent-stylebook.git --sparse .agents/plugins
+```
+
+4. Open Codex, run `/plugins`, and install `agent-stylebook`.
+5. Start a new thread after install so Codex picks up the plugin cleanly.
+
+If the installed Codex build does not expose `plugin` commands yet, update to a
+plugin-enabled build before trying the flow above.
+
+### Copy-Ready Blurb
+
+`agent-stylebook` is a reusable Codex skill for development profiles, UI preferences, engineering rules, business-context maps, and Trellis-aware workflows. It helps Codex follow stable personal rules without raw chat logs, and it works for frontend-only, backend-only, and full-stack users.
+
+### Copy-Ready Forum Post
+
+> I published `agent-stylebook`, a reusable Codex skill for development profiles, UI preferences, engineering rules, business-context maps, and Trellis-aware workflows.
+>
+> It helps Codex follow stable personal rules without raw chat logs, and it works for frontend-only, backend-only, and full-stack users.
+>
+> Repo: <your GitHub URL>
+>
+> I’d love feedback on the profile structure, the business-context maps, and any extra examples that would make it more useful for other teams.
+
 ## Plugin Packaging
 
 For broader Codex distribution, package the skill as a Codex plugin later.

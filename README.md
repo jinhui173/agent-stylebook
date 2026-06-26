@@ -93,6 +93,20 @@ The installer preserves existing `*.local.md` files during upgrades, so `profile
 
 See [docs/installation.md](docs/installation.md) for details.
 
+### Install Like A Marketplace Plugin
+
+To make this repo installable in the Codex plugin browser, publish the GitHub repo and add the
+marketplace bundle:
+
+```powershell
+codex plugin marketplace add https://github.com/jinhui173/agent-stylebook.git --sparse .agents/plugins
+```
+
+Then open Codex, run `/plugins`, and install `agent-stylebook`.
+
+If your local `codex` build does not expose `plugin` commands yet, update to a Codex build with
+plugin support first. The public repo still remains installable for users on a plugin-enabled build.
+
 ## Configure Your Profile
 
 Copy the template:
@@ -137,6 +151,8 @@ In other words: the trigger is Codex-specific, but the profile model is portable
 agent-stylebook/
 |-- SKILL.md
 |-- agents/openai.yaml
+|-- .agents/plugins/marketplace.json
+|-- plugins/agent-stylebook/
 |-- references/
 |   |-- boundaries.md
 |   |-- business-context.md
