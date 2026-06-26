@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent Stylebook"
-  short_description: "Reusable development profile with scoped overlays, business-context maps, and Trellis-aware habits for frontend, backend, and full-stack work."
-  default_prompt: "Use $agent-stylebook to follow my development profile, honor the active profile stack, trace business context when useful, and propose profile updates when durable preferences appear."
+  short_description: "Workflow-first development profile with task routing, scoped overlays, business-context maps, and Trellis-aware habits."
+  default_prompt: "Use $agent-stylebook to load the task router, pick the relevant workflow loop, follow my development profile and active profile stack, trace business context when useful, and propose profile updates when durable preferences appear."

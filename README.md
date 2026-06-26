@@ -1,8 +1,12 @@
 # agent-stylebook
 
-`agent-stylebook` is a Codex skill for reusable development profiles, UI preferences, engineering rules, safety boundaries, business-context maps, and Trellis-aware workflows.
+`agent-stylebook` is a workflow-first Codex skill for reusable development profiles, UI preferences, engineering rules, safety boundaries, business-context maps, and Trellis-aware workflows.
 
 It helps an AI coding agent follow a user's stable working style without storing raw chat logs. Instead of treating conversation history as memory, it extracts durable preferences into a compact local profile.
+
+It starts with a task router so Codex can load the smallest useful context.
+See [references/task-router.md](references/task-router.md) for the load order.
+For workflow-style use, it picks one compact loop from [references/workflow-patterns.md](references/workflow-patterns.md) before loading deeper context.
 
 中文说明在下方。
 
@@ -54,6 +58,19 @@ Typical profile sections include:
 - Frontend-only users: UI style, layout density, component behavior, copy tone, and visual boundaries.
 - Backend-only users: implementation style, error handling, logging, layering, and testing habits.
 - Full-stack users: both sides plus business-context maps and end-to-end boundary tracing.
+
+## Workflow-First Model
+
+The skill acts like a small workflow router:
+
+1. Classify the request.
+2. Load the active profile stack.
+3. Pick one workflow loop.
+4. Trace business context when useful.
+5. Execute or review with the right boundaries.
+6. Verify, then propose durable profile updates.
+
+See [docs/workflows.md](docs/workflows.md) for the user-facing workflow guide.
 
 ## Priority Model
 
@@ -173,7 +190,9 @@ agent-stylebook/
 |   |-- development-rules.md
 |   |-- learning-policy.md
 |   |-- profile-schema.md
+|   |-- task-router.md
 |   |-- trellis-integration.md
+|   |-- workflow-patterns.md
 |   `-- ui-style.md
 |-- scripts/
 |   |-- build-release.ps1
@@ -183,7 +202,8 @@ agent-stylebook/
 |   |-- installation.md
 |   |-- profile-guide.md
 |   |-- publishing.md
-|   `-- trellis.md
+|   |-- trellis.md
+|   `-- workflows.md
 |-- profile.template.md
 |-- CONTRIBUTING.md
 |-- SECURITY.md
@@ -244,6 +264,19 @@ Codex 会优先读取：
 5. 默认工程判断
 
 它不会把聊天原文当成长久记忆，而是把稳定偏好提炼成短规则，保存到 `profile.local.md` 里。
+
+## 工作流优先
+
+它不是把偏好堆进上下文，而是先判断任务类型，再选择一个小工作流：
+
+1. UI 工作流
+2. 后端工作流
+3. 全栈业务线工作流
+4. 画像维护工作流
+5. Trellis 协作工作流
+6. 无 Trellis 时的 SDD 工作流
+
+这样可以减少上下文浪费，也更容易让 Agent 按边界做事。
 
 ## 安装
 
