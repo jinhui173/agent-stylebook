@@ -1,0 +1,18 @@
+# {{PROJECT_NAME}} Delivery Workflow
+
+Generated {{GENERATED_AT}} from repository evidence.
+
+## Detected Commands
+
+{{COMMANDS}}
+
+## Existing Guidance
+
+{{EXISTING_DOCS}}
+
+## Working Rules
+
+- Current user requirements and project specifications override this generated guide.
+- Read the relevant project files before editing and make the smallest coherent change.
+- Run the closest available validation command and verify visible behavior for user-facing work.
+- Record durable project conventions here; keep personal preferences in private profile overlays.

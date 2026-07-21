@@ -18,8 +18,9 @@ the profile sections and references needed for that loop.
 
 | Workflow | Primary reference | Use when |
 | --- | --- | --- |
-| UI | `references/ui-style.md` | Building or polishing user-facing screens |
-| Backend | `references/development-rules.md` | Implementing APIs, jobs, services, or refactors |
+| UI | `references/ui-style.md` | Building or polishing pages, components, interactions, layouts, or visual styles |
+| Backend | `references/development-rules.md` | Implementing, fixing, testing, reviewing, or refactoring APIs, jobs, and services |
+| Initialization | `references/initialization.md` | Generating safe project guidance, frontend token baselines, or a Codex skill skeleton |
 | Full-stack | `references/business-context.md` | A workflow crosses UI, API, service, and data layers |
 | Profile maintenance | `references/learning-policy.md` | Remembering or refining stable preferences |
 | Trellis collaboration | `references/trellis-integration.md` | A Trellis project already owns task/spec flow |
@@ -51,3 +52,13 @@ When Trellis is not available, use SDD:
 - Avoid loading all references by default.
 - Use business maps to avoid rereading broad code areas.
 - Stop gathering context when the implementation boundary is clear enough to act safely.
+
+## UI Delivery
+
+For UI work, resolve decisions in this order: current user request, project design system, active profile, then the default UI delivery baseline. Inspect the existing entry point, components, tokens, icons, and responsive conventions before editing.
+
+Complete the states the workflow needs, then check overflow, overlap, focus, spacing, and responsive behavior. When browser tooling exists, use desktop and mobile screenshots to verify the rendered result instead of relying only on source inspection.
+
+## Initialization Delivery
+
+Initialization scans only evidence from the target repository and defaults to preview. Project mode writes `.agent-stylebook/` guides and only creates `AGENTS.md` when it is absent; existing project guidance needs the explicit `-UpdateAgents` managed-block option. Skill mode creates a compact, valid skill skeleton from an explicit name and description.

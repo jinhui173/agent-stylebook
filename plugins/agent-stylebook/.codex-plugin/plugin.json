@@ -1,7 +1,7 @@
 {
   "name": "agent-stylebook",
-  "version": "1.0.0",
-  "description": "Workflow-first Codex skill pack for development profiles, task routing, scoped overlays, UI preferences, business-context maps, and Trellis-aware workflows.",
+  "version": "1.2.0",
+  "description": "Workflow-first Codex skill pack for personal development profiles, automatic task routing, safe project and skill initialization, production-focused frontend delivery, scoped overlays, business-context maps, and Trellis-aware workflows.",
   "author": {
     "name": "jinhui173",
     "url": "https://github.com/jinhui173"
@@ -14,22 +14,27 @@
     "skills",
     "plugin",
     "trellis",
-    "profile"
+    "profile",
+    "frontend",
+    "ui",
+    "bootstrap"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Agent Stylebook",
-    "shortDescription": "Workflow-first development profile with task routing, scoped overlays, business-context maps, and Trellis-aware workflows.",
-    "longDescription": "Installable Codex plugin that packages the agent-stylebook skill, workflow-first task routing, scoped profile overlays, stable development rules, UI preferences, business-context maps, and Trellis-aware workflows.",
+    "shortDescription": "Personal development profile with code, UI, and safe initialization routing.",
+    "longDescription": "Installable Codex plugin that applies personal development preferences to code, review, production-focused frontend delivery, and safe project or skill initialization while preserving project design systems, scoped profile overlays, business-context maps, and Trellis-aware workflows.",
     "developerName": "jinhui173",
     "category": "Productivity",
     "capabilities": [
       "Interactive"
     ],
     "defaultPrompt": [
-      "Use this plugin to load the task router and pick the relevant workflow loop.",
-      "Honor the active profile stack and scoped overlays.",
-      "Apply Trellis-aware workflow and business maps.",
+      "Use this plugin for the current code or UI task and load the relevant task route.",
+      "Honor project conventions before the active profile stack and scoped overlays.",
+      "For frontend work, inspect the existing design system and verify responsive UI states.",
+      "For initialization, preview generated project guidance or skill files before applying them.",
+      "Apply Trellis-aware workflow and business maps when relevant.",
       "Propose candidate profile updates when durable preferences appear.",
       "Keep private preferences separate from public rules."
     ]

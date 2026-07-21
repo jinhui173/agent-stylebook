@@ -9,8 +9,11 @@ These files are intended to be public:
 - `SKILL.md`
 - `agents/openai.yaml`
 - `references/**`
+- `assets/initialization/**`
 - `scripts/install.ps1`
 - `scripts/check-consistency.ps1`
+- `scripts/initialize.ps1`
+- `scripts/test-initialize.ps1`
 - `profile.template.md`
 - `README.md`
 - `docs/**`

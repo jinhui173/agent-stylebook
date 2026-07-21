@@ -1,0 +1,12 @@
+# {{PROJECT_NAME}} Agent Stylebook
+
+Generated {{GENERATED_AT}} by `agent-stylebook`.
+
+## Files
+
+- `PROJECT.md`: verified repository context and unresolved project facts.
+- `FRONTEND.md`: design-system evidence, UI rules, and token ownership.
+- `WORKFLOW.md`: detected commands and delivery checks.
+- `frontend-tokens.css`: fallback tokens only when no project token source was found.
+
+Keep this directory committed with the project. Update facts from the repository; do not use it to store private user preferences or credentials.

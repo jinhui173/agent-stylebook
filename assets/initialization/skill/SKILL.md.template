@@ -1,0 +1,11 @@
+---
+name: {{SKILL_NAME}}
+description: {{SKILL_DESCRIPTION}}
+---
+
+# {{SKILL_DISPLAY_NAME}}
+
+1. Read `references/workflow.md` before acting.
+2. For frontend work, read `references/frontend.md` before editing UI.
+3. Inspect the target project and reuse its existing patterns before creating new ones.
+4. Verify the requested outcome and keep project-specific facts out of this reusable skill.

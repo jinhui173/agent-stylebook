@@ -8,6 +8,30 @@ It starts with a task router so Codex can load the smallest useful context.
 See [references/task-router.md](references/task-router.md) for the load order.
 For workflow-style use, it picks one compact loop from [references/workflow-patterns.md](references/workflow-patterns.md) before loading deeper context.
 
+## Automatic Use
+
+Codex discovers this skill from the `SKILL.md` frontmatter. It is designed to load automatically for development work: building or changing code, fixing bugs, refactoring, testing, reviewing, and creating or polishing pages, components, interactions, layouts, responsive behavior, and visual styles.
+
+It does not target translation, general conversation, or non-development writing. For UI tasks, the skill routes to [references/ui-style.md](references/ui-style.md), which keeps project design systems ahead of personal preferences and applies a production-focused frontend delivery baseline when no design system exists.
+
+## Initialize A Project Or Skill
+
+Initialize a project in preview mode first:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\initialize.ps1 -Mode Project -TargetRoot F:\path\to\project
+```
+
+Add `-Apply` to create missing `.agent-stylebook/` guidance and, only when no root `AGENTS.md` exists, a minimal entry point. Existing `AGENTS.md` stays unchanged unless `-UpdateAgents` is explicitly supplied. The initializer scans manifests, existing docs, design-token sources, UI dependencies, and package scripts; it writes only detected facts and leaves unknowns for confirmation.
+
+Create a new skill skeleton with a valid name and trigger-oriented description:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\initialize.ps1 -Mode Skill -TargetRoot F:\path\to\skills -SkillName release-notes -SkillDescription "Use when Codex prepares release notes." -Apply
+```
+
+See [references/initialization.md](references/initialization.md) for the generated files, fallback token baseline, and overwrite rules.
+
 中文说明在下方。
 
 ## Why This Exists
@@ -44,6 +68,7 @@ Codex reads the base profile first, then the most specific overlay that matches 
 Typical profile sections include:
 
 - UI and product taste.
+- Frontend delivery preferences: density, hierarchy, controls, responsiveness, and visual patterns to avoid.
 - Development principles.
 - Code quality standards.
 - Review and verification habits.
@@ -180,6 +205,10 @@ In other words: the trigger is Codex-specific, but the profile model is portable
 
 ```text
 agent-stylebook/
+|-- assets/
+|   `-- initialization/
+|       |-- project/
+|       `-- skill/
 |-- SKILL.md
 |-- agents/openai.yaml
 |-- .agents/plugins/marketplace.json
@@ -188,6 +217,7 @@ agent-stylebook/
 |   |-- boundaries.md
 |   |-- business-context.md
 |   |-- development-rules.md
+|   |-- initialization.md
 |   |-- learning-policy.md
 |   |-- profile-schema.md
 |   |-- task-router.md
@@ -196,7 +226,10 @@ agent-stylebook/
 |   `-- ui-style.md
 |-- scripts/
 |   |-- build-release.ps1
-|   `-- install.ps1
+|   |-- check-consistency.ps1
+|   |-- initialize.ps1
+|   |-- install.ps1
+|   `-- test-initialize.ps1
 |-- docs/
 |   |-- business-context.md
 |   |-- installation.md

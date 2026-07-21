@@ -1,0 +1,26 @@
+# {{PROJECT_NAME}} Frontend System
+
+Generated {{GENERATED_AT}}. Existing project design sources take precedence over this document and over the fallback baseline.
+
+## Design System Evidence
+
+{{DESIGN_SYSTEM}}
+
+## UI Library Evidence
+
+{{UI_EVIDENCE}}
+
+## Token Strategy
+
+{{TOKEN_STRATEGY}}
+
+## Token Reference
+
+{{TOKEN_REFERENCE}}
+
+## Delivery Rules
+
+- Reuse project components, icons, tokens, and responsive patterns before introducing new ones.
+- Keep operational products dense, readable, and workflow-first; reserve marketing treatments for marketing pages.
+- Complete the loading, empty, error, disabled, focus, hover, and selection states that the workflow needs.
+- Verify text overflow, overlap, responsive behavior, and visible interaction states before reporting completion.

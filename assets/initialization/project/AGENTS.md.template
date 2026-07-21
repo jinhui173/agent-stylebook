@@ -1,0 +1,5 @@
+<!-- agent-stylebook:init:start -->
+## Agent Stylebook
+
+Read `.agent-stylebook/PROJECT.md`, `.agent-stylebook/FRONTEND.md`, and `.agent-stylebook/WORKFLOW.md` before making project changes. Current user instructions and existing project specifications take precedence over these generated guides.
+<!-- agent-stylebook:init:end -->

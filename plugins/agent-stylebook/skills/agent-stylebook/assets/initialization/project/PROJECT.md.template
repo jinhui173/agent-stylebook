@@ -1,0 +1,19 @@
+# {{PROJECT_NAME}} Project Context
+
+Generated {{GENERATED_AT}} from repository evidence. Facts below are intentionally limited to detected files and metadata.
+
+## Technology Stack
+
+{{TECH_STACK}}
+
+## Package Roots
+
+{{PACKAGE_ROOTS}}
+
+## Existing Documentation
+
+{{EXISTING_DOCS}}
+
+## Unresolved Facts
+
+{{UNRESOLVED_FACTS}}

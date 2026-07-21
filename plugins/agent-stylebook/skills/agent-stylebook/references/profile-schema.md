@@ -14,7 +14,7 @@ The user profile is a compact, structured rulebook. It should help future agents
 ## Sections
 
 - `Stable Rules`: confirmed long-term rules that should be followed across projects.
-- `UI Style`: reusable design taste, layout preferences, component preferences, and visual dislikes.
+- `UI Style`: reusable product contexts, density, hierarchy, component behavior, token preferences, responsive expectations, and visual dislikes.
 - `Development Rules`: coding style, refactoring boundaries, testing standards, and quality expectations.
 - `Workflow Preferences`: how the user wants planning, questions, progress updates, and final reports handled.
 - `Boundaries`: actions that require confirmation, actions that are forbidden, git preferences, and privacy rules.
@@ -52,7 +52,7 @@ Each stable rule should be:
 
 Load only the profile sections needed for the task:
 
-- UI work: `UI Style`, relevant `Stable Rules`, and `Boundaries`.
+- UI work: `UI Style`, relevant `Stable Rules`, `Boundaries`, and `references/ui-style.md`.
 - Coding work: `Development Rules`, relevant `Stable Rules`, and `Boundaries`.
 - Trellis work: `Workflow Preferences`, `Development Rules`, and `references/trellis-integration.md`.
 - Business-line tracing: `Business Context Maps`, `Development Rules`, and `references/business-context.md`.

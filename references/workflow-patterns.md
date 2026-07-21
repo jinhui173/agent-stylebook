@@ -18,11 +18,20 @@ Load one workflow pattern, then load only the profile and reference sections nee
 
 ## Frontend Workflow
 
-1. Read UI style, boundaries, and active profile `UI Style`.
-2. Inspect existing components, routes, layout density, and design tokens.
-3. Change the smallest surface that satisfies the task.
-4. Check responsive behavior, overflow, spacing, and interaction states.
-5. Propose a UI preference candidate only if the preference is reusable.
+1. Read UI style, boundaries, and active profile `UI Style`; resolve user, project, profile, and baseline precedence.
+2. Inspect the screen entry point, shared components, icon library, design tokens, responsive conventions, and product type.
+3. Implement the smallest coherent surface that satisfies the workflow, reusing project patterns and making required loading, empty, error, disabled, and interactive states complete.
+4. Check responsive behavior, overflow, spacing, contrast, focus visibility, and interaction states.
+5. Run the closest frontend checks; when browser tooling is available, inspect desktop and mobile screenshots for layout, overlap, and asset rendering.
+6. Propose a UI preference candidate only if the preference is reusable.
+
+## Initialization Workflow
+
+1. Read initialization and boundary guidance, then inspect the target root for manifests, documentation, design-token evidence, UI libraries, and existing `AGENTS.md`.
+2. Run `scripts/initialize.ps1` in preview mode and report the planned files, detected facts, and unresolved items.
+3. Use `-Apply` only for the agreed target. Preserve existing generated files unless the user explicitly selects `-Force`.
+4. Leave existing `AGENTS.md` untouched by default; use `-UpdateAgents` only for the marked Agent Stylebook block.
+5. Verify the generated files are complete, private profiles are absent, and existing design-token sources were not duplicated.
 
 ## Backend Workflow
 

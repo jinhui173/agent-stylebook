@@ -1,6 +1,6 @@
 ---
 name: agent-stylebook
-description: "Record and apply a user's long-term development profile, task routing, scoped profile overlays, UI preferences, code quality rules, business-context call-chain maps, behavior boundaries, Trellis collaboration habits, and profile update candidates. Use when the user asks to work according to their habits for frontend, backend, or full-stack tasks; remember preferences; update stable rules; switch between work/personal stylebooks; design UI in their style; trace business lines or call chains; enforce personal development standards; or coordinate personal preferences with Trellis project specs and tasks."
+description: "Apply a user's reusable development profile and workflow to software work. Use for requests to build, modify, debug, refactor, test, or review code; create or improve pages, components, UI, interactions, layouts, responsive behavior, or visual styles; initialize project documentation, frontend design tokens, UI conventions, or a Codex skill skeleton; trace an application workflow; or record stable engineering and UI preferences. Trigger for natural-language requests such as \"做页面\", \"改样式\", \"初始化项目文档\", \"生成前端配色\", \"创建技能骨架\", \"修 Bug\", \"review 代码\", \"按我的习惯开发\", and their English equivalents. Do not use for translation, general conversation, or non-development writing."
 ---
 
 # agent-stylebook
@@ -10,14 +10,16 @@ Keep the context thin: read the task router, then only the sections it points to
 
 ## Fast Path
 
-1. Read `references/task-router.md`.
-2. Read `references/profile-schema.md`.
-3. Build the active profile stack: `profile.local.md`, then the most specific matching overlay.
-4. Follow current explicit user instruction, then task/spec, then project rules, then the active profile stack.
-5. For workflow-first requests, read `references/workflow-patterns.md` and pick one loop before loading deeper context.
-6. When a durable preference appears, propose a `Candidate Rules` entry instead of silently saving it.
-7. In Trellis projects, let Trellis govern task flow and use this skill for user-specific preferences.
-8. If no Trellis exists, fall back to SDD.
+1. Read `references/task-router.md` and `references/profile-schema.md`.
+2. Build the active profile stack: `profile.local.md`, then the most specific matching overlay.
+3. Follow current explicit user instruction, then task/spec, then project rules and existing code patterns, then the active profile stack.
+4. For UI work, read `references/ui-style.md` and `references/boundaries.md`; inspect the existing design system, components, tokens, and layout before designing or editing.
+5. For implementation, bug-fix, refactor, and review work, read the routed engineering references and preserve existing architecture.
+6. For project or skill initialization, read `references/initialization.md`; inspect the target first and run the initializer in preview mode before writing.
+7. For workflow-first requests, read `references/workflow-patterns.md` and pick one loop before loading deeper context.
+8. Verify the delivered behavior; for UI work, verify responsive layout and visual states when the project toolchain allows it.
+9. When a durable preference appears, propose a `Candidate Rules` entry instead of silently saving it.
+10. In Trellis projects, let Trellis govern task flow and use this skill for user-specific preferences. If no Trellis exists, fall back to SDD.
 
 ## Publish Rule
 

@@ -1,0 +1,6 @@
+# {{SKILL_DISPLAY_NAME}} Frontend Guidance
+
+- Let the current product design system and task requirements determine visual decisions.
+- Reuse existing components, tokens, icon libraries, and responsive conventions.
+- When no design system exists, start from `assets/frontend-tokens.css` and adapt it to the product rather than inventing a decorative theme.
+- Build complete workflow states and verify overflow, overlap, responsive layout, and interaction states.

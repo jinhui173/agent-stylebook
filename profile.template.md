@@ -29,11 +29,13 @@ Use this section for reusable business-line traces and call-chain notes.
 
 ## UI Style
 
-- Preferred visual style:
-- Layout preferences:
-- Component preferences:
-- Color and typography preferences:
-- Things to avoid:
+- Product contexts and layout density:
+- Information hierarchy and navigation:
+- Component, icon, and interaction preferences:
+- Color, typography, radius, and contrast preferences:
+- Visual asset and media preferences:
+- Responsive and accessibility expectations:
+- Page types and visual treatments to avoid:
 
 ## Development Rules
 
